@@ -36,6 +36,7 @@ This document explains the structure of the `Sentiment_Analysis.ipynb` notebook 
         - `Dropout`: Prevents overfitting.
         - `Linear`: Output layer mapping to 3 classes.
     - detailed training loop with CrossEntropyLoss.
+    - **Early Stopping**: Integrated to halt training if validation loss stops improving (patience=3), preventing overfitting.
     - **Note**: The model is configured to run on **CPU** only, ensuring compatibility with low-spec PCs.
 6. **Q6 Evaluation**:
     - Calculates accuracy on the test set.
@@ -51,4 +52,4 @@ This document explains the structure of the `Sentiment_Analysis.ipynb` notebook 
     - Discusses deployment challenges (Latency, Resources) and strategies (Quantization, Caching).
 
 ## Instructions
-To run the code, ensure `sentiment_dataset.csv` is in the same directory as the notebook. Run all cells sequentially.
+To run the code, ensure `sentiment_dataset.csv` is in the same directory as the notebook, install the required libraries (pip install pandas numpy matplotlib torch transformers seaborn scikit-learn) Then run all cells sequentially.
