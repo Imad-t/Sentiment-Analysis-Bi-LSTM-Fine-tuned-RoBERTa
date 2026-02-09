@@ -24,6 +24,7 @@ This document explains the structure of the `Sentiment_Analysis.ipynb` notebook 
     - Analyzes text length distribution.
 3. **Q2 Preprocessing**:
     - Defines `clean_text` function to remove noise (URLs, HTML).
+    - Balances the dataset to ensure equal representation of all classes.    
     - Implements a custom vocabulary builder and tokenizer.
     - Encoder converts text to integer sequences with padding (`<PAD>=0`).
 4. **Q3 Train/Test Split**:
@@ -45,9 +46,16 @@ This document explains the structure of the `Sentiment_Analysis.ipynb` notebook 
 7. **Q7 Error Analysis**:
     - Identifies mismatched predictions.
     - (Placeholder logic included for displaying misclassified text).
-8. **Q8 Pre-trained Model**:
-    - Loads BERT model tailored for sentiment (multilingual).
-    - Predicts sentiment on a subset of test data (due to computational cost on CPU) and maps 5-star ratings to 3 classes.
+8. ### **8. Q8 Fine-tuned Transformer Model (RoBERTa):**
+- Uses a pre-trained **RoBERTa** (`twitter-roberta-base-sentiment-latest`) model fine-tuned for **3-class sentiment classification** (Negative, Neutral, Positive).
+- The dataset is balanced to ensure equal representation of all classes, then split into training, validation (2000 samples), and test sets (2000 samples).
+- Fine-tuning is performed for **up to 8 epochs** with **early stopping** (patience=2) to prevent overfitting and save resources.
+- Includes **class weights** in the loss function and a **learning rate scheduler** to improve training stability.
+- Final evaluation is conducted on a held-out test set and compared with the Bi-LSTM model using accuracy and confusion matrices.
+
+- Using RoBERTa provides a more robust language representation compared to DistilBERT.
+- The use of early stopping and a balanced dataset allows for effective training without unnecessary computational cost.
+
 9. **Q9 Discussion**:
     - Discusses deployment challenges (Latency, Resources) and strategies (Quantization, Caching).
 
